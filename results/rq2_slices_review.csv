@@ -1,0 +1,7 @@
+model,slice,n_queries,mrr
+EdgeBank_tw,recurring,7721,0.6130998730659485
+EdgeBank_tw,novel,721198,0.019035913050174713
+R-EdgeBank,recurring,7721,0.9725142121315002
+R-EdgeBank,novel,721198,0.018330592662096024
+TGN_seed1,recurring,7721,0.5938228368759155
+TGN_seed1,novel,721198,0.38835981488227844
