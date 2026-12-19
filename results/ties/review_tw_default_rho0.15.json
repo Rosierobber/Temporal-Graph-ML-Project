@@ -1,0 +1,25 @@
+{
+ "mrr": 0.02532847225666046,
+ "expected": 0.0253,
+ "ok": true,
+ "summary": [
+  {
+   "subset": "all",
+   "n_queries": 728919,
+   "share_tied": 0.9960215058188907,
+   "mean_group_size": 97.10854950077064
+  },
+  {
+   "subset": "true_dest_remembered",
+   "n_queries": 7625,
+   "share_tied": 0.6196721311475409,
+   "mean_group_size": 6.601904761904762
+  },
+  {
+   "subset": "true_dest_not_remembered",
+   "n_queries": 721294,
+   "share_tied": 1.0,
+   "mean_group_size": 97.70143381201008
+  }
+ ]
+}

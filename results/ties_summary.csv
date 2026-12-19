@@ -1,0 +1,13 @@
+dataset,config,test_mrr,subset,n_queries,share_tied,mean_group_size
+review,full_R-EdgeBank,0.0284,all,728919,0.9896449399727542,93.11287257181118
+review,full_R-EdgeBank,0.0284,true_dest_remembered,7721,0.022406424038337,4.924855491329479
+review,full_R-EdgeBank,0.0284,true_dest_not_remembered,721198,1.0,93.13402699397392
+review,tw_default_rho0.15,0.0253,all,728919,0.9960215058188907,97.10854950077064
+review,tw_default_rho0.15,0.0253,true_dest_remembered,7625,0.6196721311475409,6.601904761904762
+review,tw_default_rho0.15,0.0253,true_dest_not_remembered,721294,1.0,97.70143381201008
+wiki,full_R-EdgeBank,0.7248,all,23621,0.16184750857288008,984.8835992675909
+wiki,full_R-EdgeBank,0.7248,true_dest_remembered,19799,5.0507601394009796e-05,2.0
+wiki,full_R-EdgeBank,0.7248,true_dest_not_remembered,3822,1.0,985.1407639979069
+wiki,tw_default_rho0.15,0.571,all,23621,0.6002709453452436,432.49453417025177
+wiki,tw_default_rho0.15,0.571,true_dest_remembered,17504,0.46058043875685556,4.36231704291739
+wiki,tw_default_rho0.15,0.571,true_dest_not_remembered,6117,1.0,996.7583782900115
