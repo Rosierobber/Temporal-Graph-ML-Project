@@ -1,0 +1,3 @@
+>>> TRAINABLE PARAMETERS: 111,301
+INFO: >>>>> Run: 0 <<<<<
+>>> PEAK CUDA MEMORY allocated 1244 MiB | reserved 1272 MiB

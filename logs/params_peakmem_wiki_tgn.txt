@@ -1,0 +1,5 @@
+INFO: >>>>> Run: 0 <<<<<
+>>> TRAINABLE PARAMETERS: 260,301
+INFO: Test: Evaluation Setting: >>> ONE-VS-MANY <<< 
+INFO: >>>>> Run: 0, elapsed time:  177.3316 <<<<<
+>>> PEAK CUDA MEMORY allocated 377 MiB | reserved 408 MiB
