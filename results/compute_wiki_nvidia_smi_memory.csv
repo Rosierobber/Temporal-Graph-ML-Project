@@ -1,0 +1,3 @@
+model,nvidia_smi_peak_MiB,idle_before_MiB,peak_minus_idle_MiB
+tgn,3,0,3
+dyrep,3,0,3

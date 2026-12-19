@@ -1,0 +1,1 @@
+Review files: the PEAK CUDA MEMORY lines come from runs stopped after 420 s (before validation) and are NOT peak values; only the TRAINABLE PARAMETERS lines are used. Review peak memory comes from the nvidia-smi monitor in the main runs (TGN 6,079 MiB, DyRep 4,597 MiB).
