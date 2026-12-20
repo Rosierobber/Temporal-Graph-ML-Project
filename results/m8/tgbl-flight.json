@@ -1,0 +1,36 @@
+{
+ "dataset": "tgbl-flight",
+ "n_queries": 10026943,
+ "recurring_share": 0.9759960737784188,
+ "secs": 212.3736503124237,
+ "index_secs": 18.569526433944702,
+ "modes": {
+  "inf": {
+   "test_mrr": 0.16696558892726898,
+   "mrr_recurring": 0.16950921714305878,
+   "mrr_novel": 0.06353882700204849,
+   "share_tied_when_true_remembered": 0.9962338001137718,
+   "mean_tie_group_when_tied": 11.07450653373541
+  },
+  "tw": {
+   "test_mrr": 0.38709983229637146,
+   "mrr_recurring": 0.3946187496185303,
+   "mrr_novel": 0.08137808740139008,
+   "share_tied_when_true_remembered": 0.971884797130767,
+   "mean_tie_group_when_tied": 4.674052320118614
+  },
+  "pure": {
+   "test_mrr": 0.8744684457778931,
+   "mrr_recurring": 0.8944119215011597,
+   "mrr_novel": 0.06353882700204849,
+   "share_tied_when_true_remembered": 0.061921835897013534,
+   "mean_tie_group_when_tied": 2.127082772949076
+  }
+ },
+ "pure_minus_tw": {
+  "diff": 0.4873684025776751,
+  "lo": 0.48721028644597536,
+  "hi": 0.48752651870937486
+ },
+ "published": {}
+}
