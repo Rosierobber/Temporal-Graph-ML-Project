@@ -1,4 +1,4 @@
 comparison,n_queries,mrr_diff,ci95_low,ci95_high,wilcoxon_p
-R-EdgeBank - EdgeBank(tw),728919,0.0031,0.003,0.0032,0.0
-R-EdgeBank - TGN seed 1,728919,-0.3621,-0.3629,-0.3613,0.0
-EdgeBank(tw) - TGN seed 1,728919,-0.3652,-0.366,-0.3644,0.0
+R-EdgeBank - EdgeBank(tw),728919,0.0031,0.003,0.0032,<1e-300
+R-EdgeBank - TGN seed 1,728919,-0.3621,-0.3629,-0.3612,<1e-300
+EdgeBank(tw) - TGN seed 1,728919,-0.3652,-0.366,-0.3643,<1e-300
