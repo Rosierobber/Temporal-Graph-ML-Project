@@ -1,0 +1,36 @@
+{
+ "dataset": "tgbl-comment",
+ "n_queries": 6647176,
+ "recurring_share": 0.17466214223905008,
+ "secs": 130.59993982315063,
+ "index_secs": 9.41095232963562,
+ "modes": {
+  "inf": {
+   "test_mrr": 0.1285226196050644,
+   "mrr_recurring": 0.3912152051925659,
+   "mrr_novel": 0.07293013483285904,
+   "share_tied_when_true_remembered": 0.7456766091592665,
+   "mean_tie_group_when_tied": 10.577165377978096
+  },
+  "tw": {
+   "test_mrr": 0.14935509860515594,
+   "mrr_recurring": 0.4839934706687927,
+   "mrr_novel": 0.07853726297616959,
+   "share_tied_when_true_remembered": 0.7103892733332561,
+   "mean_tie_group_when_tied": 7.2236129960490585
+  },
+  "pure": {
+   "test_mrr": 0.22189193964004517,
+   "mrr_recurring": 0.9257866144180298,
+   "mrr_novel": 0.07293013483285904,
+   "share_tied_when_true_remembered": 0.0,
+   "mean_tie_group_when_tied": null
+  }
+ },
+ "pure_minus_tw": {
+  "diff": 0.07253675683304825,
+  "lo": 0.0723654030376134,
+  "hi": 0.0727081106284831
+ },
+ "published": {}
+}
