@@ -1,0 +1,49 @@
+figure,series,value
+fig2,DyRep seed 1,0.0509
+fig2,DyRep seed 2,0.045
+fig2,DyRep seed 3,0.0237
+fig2,"TGN, Table V runs seed 1",0.3469
+fig2,"TGN, Table V runs seed 2",0.3236
+fig2,"TGN, Table V runs seed 3",0.3279
+fig2,"TGN, per-query reruns seed 1",0.350134
+fig2,"TGN, per-query reruns seed 2",0.328993
+fig2,"TGN, per-query reruns seed 3",0.310013
+fig2,GraphMixer non-failed seed 1,0.1892
+fig2,GraphMixer non-failed seed 2,0.1598
+fig2,GraphMixer non-failed seed 3,0.1242
+fig2,EdgeBank (window),0.571024
+fig2,R-EdgeBank,0.724752
+fig3,TGN seed 1,0.3905
+fig3,TGN seed 3,0.3702
+fig3,TGN seed 4,0.3729
+fig3,DyRep seed 1,0.173
+fig3,DyRep seed 3,0.2107
+fig3,DyRep seed 4,0.1363
+fig3,EdgeBank (window),0.025328
+fig3,R-EdgeBank,0.028438
+fig4,tgbl-wiki EdgeBank recurring,0.68087
+fig4,tgbl-wiki R-EdgeBank recurring,0.864278
+fig4,tgbl-wiki TGN recurring,0.388831
+fig4,tgbl-wiki EdgeBank novel,0.001993
+fig4,tgbl-wiki R-EdgeBank novel,0.001973
+fig4,tgbl-wiki TGN novel,0.023469
+fig4,tgbl-review EdgeBank recurring,0.6131
+fig4,tgbl-review R-EdgeBank recurring,0.972514
+fig4,tgbl-review TGN recurring,0.593823
+fig4,tgbl-review EdgeBank novel,0.019036
+fig4,tgbl-review R-EdgeBank novel,0.018331
+fig4,tgbl-review TGN novel,0.38836
+fig5,tw_default_rho0.15,0.571024
+fig5,recency_only,0.706932
+fig5,full_R-EdgeBank,0.724752
+fig6,EdgeBank (window) rho=0.05,0.589456
+fig6,EdgeBank (window) rho=0.1,0.596876
+fig6,EdgeBank (window) rho=0.15,0.599741
+fig6,EdgeBank (window) rho=0.25,0.591244
+fig6,EdgeBank (window) rho=0.4,0.571316
+fig6,recency rho=0.05,0.648833
+fig6,recency rho=0.1,0.690388
+fig6,recency rho=0.15,0.711497
+fig6,recency rho=0.25,0.731488
+fig6,recency rho=0.4,0.744287
+fig6,no window,0.755474
