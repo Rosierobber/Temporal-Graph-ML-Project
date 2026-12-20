@@ -1,0 +1,6 @@
+model,dataset,trainable_params,peak_gpu_mem_MiB_nvidia_smi,source
+TGN,tgbl-wiki,260301,551,params_peakmem_wiki_tgn.txt; nvidia-smi run
+DyRep,tgbl-wiki,145501,519,params_peakmem_wiki_dyrep.txt; nvidia-smi run
+TGN,tgbl-review,191901,6079,params_peakmem_review_tgn.txt; main-run monitor
+DyRep,tgbl-review,111301,4597,params_peakmem_review_dyrep.txt; main-run monitor
+GraphMixer,tgbl-wiki,523157,,"graphmixer_wiki_seed1.txt: 2,092,628 B / 4 bytes; memory not measured"
