@@ -1,0 +1,36 @@
+{
+ "dataset": "tgbl-coin",
+ "n_queries": 3421411,
+ "recurring_share": 0.8764369437053894,
+ "secs": 56.75312852859497,
+ "index_secs": 4.27678108215332,
+ "modes": {
+  "inf": {
+   "test_mrr": 0.3589811325073242,
+   "mrr_recurring": 0.39909741282463074,
+   "mrr_novel": 0.07443434000015259,
+   "share_tied_when_true_remembered": 0.7683595056577107,
+   "mean_tie_group_when_tied": 9.820903872412048
+  },
+  "tw": {
+   "test_mrr": 0.5795822739601135,
+   "mrr_recurring": 0.6489108204841614,
+   "mrr_novel": 0.08783453702926636,
+   "share_tied_when_true_remembered": 0.5734006638255691,
+   "mean_tie_group_when_tied": 3.592188266877587
+  },
+  "pure": {
+   "test_mrr": 0.7795057892799377,
+   "mrr_recurring": 0.8789092898368835,
+   "mrr_novel": 0.07443434000015259,
+   "share_tied_when_true_remembered": 0.007802508528001424,
+   "mean_tie_group_when_tied": 2.3415395136128563
+  }
+ },
+ "pure_minus_tw": {
+  "diff": 0.19992353881391792,
+  "lo": 0.1996270902544101,
+  "hi": 0.20021998737342572
+ },
+ "published": {}
+}
