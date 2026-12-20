@@ -4,35 +4,42 @@ INFO: Arguments: Namespace(data='tgbl-review', lr=0.0001, bs=200, k_value=10, nu
 ==========================================================
 -------------------------------------------------------------------------------
 INFO: >>>>> Run: 0 <<<<<
-Epoch: 01, Loss: 0.0000, Training elapsed Time (s):  0.0000
-Traceback (most recent call last):
-  File "/kaggle/working/Temporal-Graph-ML-Project/scripts/tgn_review_valprofile.py", line 359, in <module>
-    perf_metric_val = test(val_loader, neg_sampler, split_mode="val")
-  File "/usr/local/lib/python3.13/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
-    return func(*args, **kwargs)
-  File "/kaggle/working/Temporal-Graph-ML-Project/scripts/tgn_review_valprofile.py", line 20, in w
-    try: fn(*a, **k)
-         ~~^^^^^^^^^
-  File "/kaggle/working/Temporal-Graph-ML-Project/scripts/tgn_review_valprofile.py", line 163, in test
-    model['memory'].eval()
-    ~~~~~~~~~~~~~~~~~~~~^^
-  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 2924, in eval
-    return self.train(False)
-           ~~~~~~~~~~^^^^^^^
-  File "/kaggle/working/Temporal-Graph-ML-Project/third_party/TGB/modules/memory_module.py", line 213, in train
-    self._update_memory(torch.arange(self.num_nodes, device=self.memory.device))
-    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/kaggle/working/Temporal-Graph-ML-Project/third_party/TGB/modules/memory_module.py", line 148, in _update_memory
-    memory, last_update = self._get_updated_memory(n_id)
-                          ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
-  File "/kaggle/working/Temporal-Graph-ML-Project/third_party/TGB/modules/memory_module.py", line 156, in _get_updated_memory
-    msg_s, t_s, src_s, dst_s = self._compute_msg(
-                               ~~~~~~~~~~~~~~~~~^
-        n_id, self.msg_s_store, self.msg_s_module
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    )
-    ^
-  File "/kaggle/working/Temporal-Graph-ML-Project/third_party/TGB/modules/memory_module.py", line 202, in _compute_msg
-    t_rel = t - self.last_update[src]
-            ~~^~~~~~~~~~~~~~~~~~~~~~~
-RuntimeError: Expected all tensors to be on the same device, but found at least two devices, cuda:0 and cpu!
+Epoch: 01, Loss: 0.0000, Training elapsed Time (s):  90.0004
+/kaggle/working/Temporal-Graph-ML-Project/scripts/tgn_review_valprofile.py:214: DeprecationWarning: __array__ implementation doesn't accept a copy keyword, so passing copy=False failed. __array__ must implement 'dtype' and 'copy' keyword arguments.
+  "y_pred_neg": np.array(y_pred[1:, :].squeeze(dim=-1).cpu()),
+finished_whole_validation=False
+elapsed_s=600.0
+batches_done=962
+
+tottime by component (profiler overhead included):
+      318.9s   53.1%  python builtins / other
+      124.2s   20.7%  TGB repo code (example script + tgb package)
+       84.4s   14.1%  package: torch
+       61.6s   10.3%  package: torch_geometric
+        6.4s    1.1%  package: numpy
+        4.5s    0.8%  TGB negative sampler (query_batch)
+        0.0s    0.0%  package: torch_scatter
+
+=== top 25 by own time ===
+         80578470 function calls (74801104 primitive calls) in 600.000 seconds
+
+   Ordered by: internal time
+   List reduced from 221 to 25 due to restriction <25>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+   192225   68.666    0.000  116.272    0.001 /kaggle/working/Temporal-Graph-ML-Project/third_party/TGB/modules/neighbor_loader.py:25(__call__)
+  1731940   66.067    0.000   66.067    0.000 {built-in method torch._C._nn.linear}
+2891058/582446   50.749    0.000  897.751    0.002 /usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py:1775(_wrapped_call_impl)
+   387334   39.421    0.000   39.421    0.000 {built-in method torch._unique2}
+   961120   25.228    0.000   25.228    0.000 {method 'index_select' of 'torch._C.TensorBase' objects}
+     1922   21.125    0.011   21.958    0.011 /kaggle/working/Temporal-Graph-ML-Project/third_party/TGB/modules/memory_module.py:180(_update_msg_store)
+   192224   20.202    0.000  101.585    0.001 /usr/local/lib/python3.13/dist-packages/torch_geometric/nn/conv/transformer_conv.py:263(message)
+   579559   19.157    0.000   19.157    0.000 {method 'cpu' of 'torch._C.TensorBase' objects}
+   594947   15.877    0.000   15.877    0.000 {built-in method torch.cat}
+  2119273   13.146    0.000   13.146    0.000 {method 'view' of 'torch._C.TensorBase' objects}
+   578596   12.825    0.000   12.825    0.000 {method 'new_zeros' of 'torch._C.TensorBase' objects}
+   193186   12.099    0.000   12.099    0.000 {method 'repeat' of 'torch._C.TensorBase' objects}
+   192224   11.888    0.000   59.017    0.000 /usr/local/lib/python3.13/dist-packages/torch_geometric/utils/_softmax.py:12(softmax)
+   192225   10.958    0.000   10.958    0.000 {built-in method torch.full}
+2891058/582445   10.596    0.000  295.990    0.001 /usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py:1783(_call_impl)
+   192224    9.754    0.000  247.626    0.001 /kaggle/working/Temporal-Graph-ML-Project/third_party/TGB/modules/emb_module.py:25(for

@@ -1,0 +1,82 @@
+finished_whole_validation=False
+elapsed_s=600.0
+batches_done=962
+
+tottime by component (profiler overhead included):
+      318.9s   53.1%  python builtins / other
+      124.2s   20.7%  TGB repo code (example script + tgb package)
+       84.4s   14.1%  package: torch
+       61.6s   10.3%  package: torch_geometric
+        6.4s    1.1%  package: numpy
+        4.5s    0.8%  TGB negative sampler (query_batch)
+        0.0s    0.0%  package: torch_scatter
+
+=== top 25 by own time ===
+         80578470 function calls (74801104 primitive calls) in 600.000 seconds
+
+   Ordered by: internal time
+   List reduced from 221 to 25 due to restriction <25>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+   192225   68.666    0.000  116.272    0.001 /kaggle/working/Temporal-Graph-ML-Project/third_party/TGB/modules/neighbor_loader.py:25(__call__)
+  1731940   66.067    0.000   66.067    0.000 {built-in method torch._C._nn.linear}
+2891058/582446   50.749    0.000  897.751    0.002 /usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py:1775(_wrapped_call_impl)
+   387334   39.421    0.000   39.421    0.000 {built-in method torch._unique2}
+   961120   25.228    0.000   25.228    0.000 {method 'index_select' of 'torch._C.TensorBase' objects}
+     1922   21.125    0.011   21.958    0.011 /kaggle/working/Temporal-Graph-ML-Project/third_party/TGB/modules/memory_module.py:180(_update_msg_store)
+   192224   20.202    0.000  101.585    0.001 /usr/local/lib/python3.13/dist-packages/torch_geometric/nn/conv/transformer_conv.py:263(message)
+   579559   19.157    0.000   19.157    0.000 {method 'cpu' of 'torch._C.TensorBase' objects}
+   594947   15.877    0.000   15.877    0.000 {built-in method torch.cat}
+  2119273   13.146    0.000   13.146    0.000 {method 'view' of 'torch._C.TensorBase' objects}
+   578596   12.825    0.000   12.825    0.000 {method 'new_zeros' of 'torch._C.TensorBase' objects}
+   193186   12.099    0.000   12.099    0.000 {method 'repeat' of 'torch._C.TensorBase' objects}
+   192224   11.888    0.000   59.017    0.000 /usr/local/lib/python3.13/dist-packages/torch_geometric/utils/_softmax.py:12(softmax)
+   192225   10.958    0.000   10.958    0.000 {built-in method torch.full}
+2891058/582445   10.596    0.000  295.990    0.001 /usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py:1783(_call_impl)
+   192224    9.754    0.000  247.626    0.001 /kaggle/working/Temporal-Graph-ML-Project/third_party/TGB/modules/emb_module.py:25(forward)
+   768898    8.840    0.000   11.859    0.000 {built-in method numpy.array}
+   192224    8.187    0.000  206.864    0.001 /usr/local/lib/python3.13/dist-packages/torch_geometric/nn/conv/transformer_conv.py:196(forward)
+   192225    7.153    0.000    7.651    0.000 /kaggle/working/Temporal-Graph-ML-Project/third_party/TGB/modules/memory_module.py:116(forward)
+   192225    6.945    0.000    6.945    0.000 {built-in method torch.tensor}
+   384448    6.911    0.000    6.911    0.000 {method 'scatter_add_' of 'torch._C.TensorBase' objects}
+   388296    6.806    0.000    6.806    0.000 {built-in method torch.arange}
+   192224    6.653    0.000   19.369    0.000 /kaggle/working/Temporal-Graph-ML-Project/third_party/TGB/tgb/linkproppred/evaluate.py:72(_eval_hits_and_mrr)
+   193186    6.340    0.000    6.340    0.000 {method 'scatter_reduce_' of 'torch._C.TensorBase' objects}
+   577634    6.213    0.000   47.606    0.000 /usr/local/lib/python3.13/dist-packages/torch_geometric/utils/_scatter.py:14(scatter)
+
+
+
+=== top 25 by cumulative time ===
+         80578470 function calls (74801104 primitive calls) in 600.000 seconds
+
+   Ordered by: cumulative time
+   List reduced from 221 to 25 due to restriction <25>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+2891058/582446   50.749    0.000  897.751    0.002 /usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py:1775(_wrapped_call_impl)
+2891058/582445   10.596    0.000  295.990    0.001 /usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py:1783(_call_impl)
+   192224    9.754    0.000  247.626    0.001 /kaggle/working/Temporal-Graph-ML-Project/third_party/TGB/modules/emb_module.py:25(forward)
+   192224    8.187    0.000  206.864    0.001 /usr/local/lib/python3.13/dist-packages/torch_geometric/nn/conv/transformer_conv.py:196(forward)
+   192224    5.980    0.000  158.063    0.001 /tmp/torch_geometric.nn.conv.transformer_conv_TransformerConv_propagate_i84cvca4.py:157(propagate)
+   192225   68.666    0.000  116.272    0.001 /kaggle/working/Temporal-Graph-ML-Project/third_party/TGB/modules/neighbor_loader.py:25(__call__)
+   192224   20.202    0.000  101.585    0.001 /usr/local/lib/python3.13/dist-packages/torch_geometric/nn/conv/transformer_conv.py:263(message)
+  1731940   66.067    0.000   66.067    0.000 {built-in method torch._C._nn.linear}
+   192224   11.888    0.000   59.017    0.000 /usr/local/lib/python3.13/dist-packages/torch_geometric/utils/_softmax.py:12(softmax)
+   577634    6.213    0.000   47.606    0.000 /usr/local/lib/python3.13/dist-packages/torch_geometric/utils/_scatter.py:14(scatter)
+   387334    1.136    0.000   44.313    0.000 /usr/local/lib/python3.13/dist-packages/torch/_tensor.py:1073(unique)
+778512/389256    1.846    0.000   43.217    0.000 /usr/local/lib/python3.13/dist-packages/torch/_jit_internal.py:626(fn)
+   387334    0.832    0.000   41.166    0.000 /usr/local/lib/python3.13/dist-packages/torch/functional.py:1062(_return_output)
+   387334    0.774    0.000   40.263    0.000 /usr/local/lib/python3.13/dist-packages/torch/functional.py:786(_unique_impl)
+   387334   39.421    0.000   39.421    0.000 {built-in method torch._unique2}
+   961120    1.589    0.000   37.448    0.000 /usr/local/lib/python3.13/dist-packages/torch_geometric/nn/dense/linear.py:121(forward)
+   192224    5.312    0.000   35.841    0.000 /kaggle/working/Temporal-Graph-ML-Project/third_party/TGB/modules/decoder.py:24(forward)
+   770820    1.216    0.000   33.059    0.000 /usr/local/lib/python3.13/dist-packages/torch/nn/modules/linear.py:130(forward)
+      961    0.022    0.000   25.755    0.027 /kaggle/working/Temporal-Graph-ML-Project/third_party/TGB/modules/memory_module.py:126(update_state)
+   961120   25.228    0.000   25.228    0.000 {method 'index_select' of 'torch._C.TensorBase' objects}
+   192224    4.440    0.000   24.442    0.000 /tmp/torch_geometric.nn.conv.transformer_conv_TransformerConv_propagate_i84cvca4.py:37(collect)
+     1922   21.125    0.011   21.958    0.011 /kaggle/working/Temporal-Graph-ML-Project/third_party/TGB/modules/memory_module.py:180(_update_msg_store)
+   192224    0.510    0.000   21.020    0.000 /kaggle/working/Temporal-Graph-ML-Project/third_party/TGB/tgb/linkproppred/evaluate.py:118(eval)
+   192224    0.803    0.000   20.167    0.000 /usr/local/lib/python3.13/dist-packages/torch_geometric/nn/conv/message_passing.py:577(aggregate)
+   192224    6.653    0.000   19.369    0.000 /kaggle/working/Temporal-Graph-ML-Project/third_party/TGB/tgb/linkproppred/evaluate.py:72(_eval_hits_and_mrr)
+
+

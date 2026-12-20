@@ -2,8 +2,14 @@
 import cProfile, pstats, signal, sys, time, re, io, os as _os
 _CAP = float(_os.environ.get("PROFILE_CAP_S", "600")); _OUT = _os.environ["PROFILE_OUT"]
 class _Stop(Exception): pass
-def _skip_train(fn):
-    def w(*a, **k): return 0.0
+def _short_train(fn):
+    def w(*a, **k):
+        signal.signal(signal.SIGALRM, lambda s, f: (_ for _ in ()).throw(_Stop()))
+        signal.setitimer(signal.ITIMER_REAL, float(_os.environ.get("TRAIN_CAP_S", "90")))
+        try: fn(*a, **k)
+        except _Stop: pass
+        finally: signal.setitimer(signal.ITIMER_REAL, 0)
+        return 0.0
     return w
 def _group(fn):
     if "negative_sampler" in fn: return "TGB negative sampler (query_batch)"
@@ -78,7 +84,7 @@ from tgb.linkproppred.dataset_pyg import PyGLinkPropPredDataset
 # ========== Define helper function...
 # ==========
 
-@_skip_train
+@_short_train
 def train():
     r"""
     Training procedure for TGN model
