@@ -1,0 +1,4 @@
+model,seed,epochs_run,best_epoch,last_epoch_val_gain,cap_binding,test_mrr
+dyrep,1,5,5,0.037,YES,0.173
+tgn,1,5,3,0.0111,no,0.3905
+tgn,4,5,3,0.0002,no,0.3729

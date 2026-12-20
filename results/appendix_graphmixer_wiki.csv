@@ -1,0 +1,9 @@
+seed,epochs_run,train_roc_auc,failed,val_mrr,test_mrr
+1,5,0.8559,False,0.1859,0.1892
+2,5,0.5,True,0.002,0.002
+3,5,0.8555,False,0.1644,0.1598
+4,5,0.887,False,0.1402,0.1242
+mean_sd_non_failed,3,,,,0.1577 +- 0.0325
+mean_sd_all_runs,4,,,,0.1188 +- 0.0823
+published_TGB_Table2a,5,,,0.113 +- 0.003,0.118 +- 0.002
+sd_ratio_mine_vs_published,,,,,16.3
