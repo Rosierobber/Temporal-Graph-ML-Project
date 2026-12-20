@@ -1,0 +1,38 @@
+INFO: Arguments: Namespace(data='tgbl-review', lr=0.0001, bs=200, k_value=10, num_epoch=1, seed=1, mem_dim=100, time_dim=100, emb_dim=100, tolerance=1e-06, patience=5, num_run=1)
+==========================================================
+=================*** TGN: LinkPropPred: tgbl-review ***=============
+==========================================================
+-------------------------------------------------------------------------------
+INFO: >>>>> Run: 0 <<<<<
+Epoch: 01, Loss: 0.0000, Training elapsed Time (s):  0.0000
+Traceback (most recent call last):
+  File "/kaggle/working/Temporal-Graph-ML-Project/scripts/tgn_review_valprofile.py", line 359, in <module>
+    perf_metric_val = test(val_loader, neg_sampler, split_mode="val")
+  File "/usr/local/lib/python3.13/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "/kaggle/working/Temporal-Graph-ML-Project/scripts/tgn_review_valprofile.py", line 20, in w
+    try: fn(*a, **k)
+         ~~^^^^^^^^^
+  File "/kaggle/working/Temporal-Graph-ML-Project/scripts/tgn_review_valprofile.py", line 163, in test
+    model['memory'].eval()
+    ~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 2924, in eval
+    return self.train(False)
+           ~~~~~~~~~~^^^^^^^
+  File "/kaggle/working/Temporal-Graph-ML-Project/third_party/TGB/modules/memory_module.py", line 213, in train
+    self._update_memory(torch.arange(self.num_nodes, device=self.memory.device))
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/Temporal-Graph-ML-Project/third_party/TGB/modules/memory_module.py", line 148, in _update_memory
+    memory, last_update = self._get_updated_memory(n_id)
+                          ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/kaggle/working/Temporal-Graph-ML-Project/third_party/TGB/modules/memory_module.py", line 156, in _get_updated_memory
+    msg_s, t_s, src_s, dst_s = self._compute_msg(
+                               ~~~~~~~~~~~~~~~~~^
+        n_id, self.msg_s_store, self.msg_s_module
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/kaggle/working/Temporal-Graph-ML-Project/third_party/TGB/modules/memory_module.py", line 202, in _compute_msg
+    t_rel = t - self.last_update[src]
+            ~~^~~~~~~~~~~~~~~~~~~~~~~
+RuntimeError: Expected all tensors to be on the same device, but found at least two devices, cuda:0 and cpu!
