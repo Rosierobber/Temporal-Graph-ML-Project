@@ -2,9 +2,9 @@ figure,series,value
 fig2,DyRep seed 1,0.0509
 fig2,DyRep seed 2,0.045
 fig2,DyRep seed 3,0.0237
-fig2,"TGN, Table V runs seed 1",0.3469
-fig2,"TGN, Table V runs seed 2",0.3236
-fig2,"TGN, Table V runs seed 3",0.3279
+fig2,"TGN, Table VI runs seed 1",0.3469
+fig2,"TGN, Table VI runs seed 2",0.3236
+fig2,"TGN, Table VI runs seed 3",0.3279
 fig2,"TGN, per-query reruns seed 1",0.350134
 fig2,"TGN, per-query reruns seed 2",0.328993
 fig2,"TGN, per-query reruns seed 3",0.310013

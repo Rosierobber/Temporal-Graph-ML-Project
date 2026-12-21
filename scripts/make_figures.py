@@ -18,6 +18,7 @@ INCLUDE_GRAPHMIXER = os.environ.get("FIG_GRAPHMIXER", "1") == "1"   # set to 0 i
 os.makedirs(f"{REPO}/figures", exist_ok=True)
 plt.rcParams.update({"font.family": "serif", "font.serif": ["Times New Roman", "Liberation Serif", "DejaVu Serif"],
                      "font.size": 9, "axes.labelsize": 9, "legend.fontsize": 8, "xtick.labelsize": 8.5, "ytick.labelsize": 8.5})
+plt.rcParams.update({"pdf.fonttype": 42, "ps.fonttype": 42})
 rd = lambda p: list(csv.DictReader(open(f"{REPO}/{p}")))
 mean_sd = lambda v: (float(np.mean(v)), float(np.std(v, ddof=1)) if len(v) > 1 else 0.0)
 plotted = []                                            # (figure, series, value) -> results/figure_data.csv
@@ -29,11 +30,11 @@ def check(name, got, want, tol=6e-4):
 
 def savefig(fig, name):
     fig.tight_layout()
-    fig.savefig(f"{REPO}/figures/{name}.png", dpi=300); fig.savefig(f"{REPO}/figures/{name}.pdf"); plt.close(fig)
+    fig.savefig(f"{REPO}/figures/{name}.png", dpi=600); fig.savefig(f"{REPO}/figures/{name}.pdf"); plt.close(fig)
 
 def strip(ax, x, vals, color, marker="o", filled=True, dx=0.0, bar=True):
-    n = len(vals); xs = x + dx + (np.arange(n) - (n - 1) / 2) * 0.07          # small horizontal offsets so points never overlap
-    ax.scatter(xs, vals, s=30, marker=marker, zorder=3, facecolors=color if filled else "none", edgecolors=color, linewidths=1.2)
+    n = len(vals); xs = x + dx + (np.arange(n) - (n - 1) / 2) * 0.10          # small horizontal offsets so points never overlap
+    ax.scatter(xs, vals, s=16, marker=marker, zorder=3, facecolors=color if filled else "none", edgecolors=color, linewidths=1.2)
     if bar and n > 1:
         m, s = mean_sd(vals); ax.errorbar(x + dx, m, yerr=s, fmt="_", color="k", capsize=4, lw=1.2, zorder=4)
 
@@ -49,30 +50,30 @@ tg = [float(r["test_mrr"]) for r in rd("results/tgn_wiki.csv")]
 tg_re = [float(np.load(f"{REPO}/results/perquery/tgn_wiki_test_seed{s}.npy").mean()) for s in (1, 2, 3)]   # reruns used for the paired tests
 gm_ok = [float(r["test_mrr"]) for r in gm if r["failed"] == "False"]; gm_bad = [float(r["test_mrr"]) for r in gm if r["failed"] == "True"]
 print("Fig. 2 values")
-check("DyRep mean", mean_sd(dy)[0], 0.0399); check("TGN mean (Table V runs)", mean_sd(tg)[0], 0.3328)
+check("DyRep mean", mean_sd(dy)[0], 0.0399); check("TGN mean (Table VI runs)", mean_sd(tg)[0], 0.3328)
 check("TGN rerun mean", mean_sd(tg_re)[0], 0.3297); check("EdgeBank (window)", tfv["tw_default_rho0.15"], 0.5710)
 check("R-EdgeBank", tfv["full_R-EdgeBank"], 0.7248)
 if INCLUDE_GRAPHMIXER: check("GraphMixer mean (non-failed)", mean_sd(gm_ok)[0], 0.1577)
 names = ["DyRep", "TGN"] + (["GraphMixer"] if INCLUDE_GRAPHMIXER else []) + ["EdgeBank (window)", "R-EdgeBank"]
 col = dict(zip(["DyRep", "TGN", "GraphMixer", "EdgeBank (window)", "R-EdgeBank"], plt.rcParams["axes.prop_cycle"].by_key()["color"]))
-fig, ax = plt.subplots(figsize=(6.5, 3.6))
+fig, ax = plt.subplots(figsize=(3.5, 3.6))
 for i, n in enumerate(names):
     if n == "DyRep": strip(ax, i, dy, col[n])
     elif n == "TGN":
-        strip(ax, i, tg, col[n], dx=-0.13); strip(ax, i, tg_re, col[n], marker="D", filled=False, dx=0.13)
+        strip(ax, i, tg, col[n], dx=-0.17); strip(ax, i, tg_re, col[n], marker="D", filled=False, dx=0.17)
     elif n == "GraphMixer":
         strip(ax, i, gm_ok, col[n]); ax.scatter([i] * len(gm_bad), gm_bad, s=40, facecolors="none", edgecolors="r", zorder=3)
     else:
         v = tfv["tw_default_rho0.15" if n == "EdgeBank (window)" else "full_R-EdgeBank"]; ax.scatter([i], [v], s=30, color=col[n], zorder=3); note(ax, i, v)
-for n, vals in [("DyRep", dy), ("TGN, Table V runs", tg), ("TGN, per-query reruns", tg_re), ("GraphMixer non-failed", gm_ok)]:
+for n, vals in [("DyRep", dy), ("TGN, Table VI runs", tg), ("TGN, per-query reruns", tg_re), ("GraphMixer non-failed", gm_ok)]:
     plotted += [("fig2", f"{n} seed {k + 1}", v) for k, v in enumerate(vals)]
 plotted += [("fig2", "EdgeBank (window)", tfv["tw_default_rho0.15"]), ("fig2", "R-EdgeBank", tfv["full_R-EdgeBank"])]
-ax.set_xticks(range(len(names))); ax.set_xticklabels(names, rotation=15); ax.set_ylabel("Test MRR (tgbl-wiki)"); ax.set_ylim(-0.03, 0.8)
-h = [Line2D([], [], marker="o", ls="", color="grey", label="learned models, runs of Table V"),
+ax.set_xticks(range(len(names))); ax.set_xticklabels(names, rotation=30, ha="right", rotation_mode="anchor"); ax.set_ylabel("Test MRR (tgbl-wiki)"); ax.set_ylim(-0.03, 0.8)
+h = [Line2D([], [], marker="o", ls="", color="grey", label="learned models, runs of Table VI"),
      Line2D([], [], marker="D", ls="", mfc="none", color="grey", label="TGN reruns with per-query logging")]
 if INCLUDE_GRAPHMIXER and gm_bad: h.append(Line2D([], [], marker="o", ls="", mfc="none", color="r", label="failed GraphMixer run"))
 h.append(Line2D([], [], marker="_", ls="", color="k", markersize=9, label="mean \u00b1 SD of the same-marker runs"))
-ax.legend(handles=h, loc="upper left", frameon=True); savefig(fig, "fig2_per_seed_wiki")
+ax.legend(handles=h, loc="lower center", bbox_to_anchor=(0.42, 1.01), frameon=False); savefig(fig, "fig2_per_seed_wiki")
 
 # ------------------------------------------------------------------ Fig. 3
 rv = rd("results/review_runs_summary.csv")
@@ -82,15 +83,15 @@ reb_r = float({r["config"]: r for r in rd("results/test_final_review.csv")}["ful
 print("Fig. 3 values")
 check("TGN mean", mean_sd(tg_r)[0], 0.3779); check("DyRep mean", mean_sd(dy_r)[0], 0.1733)
 check("EdgeBank (window)", eb_r, 0.0253); check("R-EdgeBank", reb_r, 0.0284)
-fig, ax = plt.subplots(figsize=(5.5, 3.5)); c3 = plt.rcParams["axes.prop_cycle"].by_key()["color"]
+fig, ax = plt.subplots(figsize=(3.5, 3.0)); c3 = plt.rcParams["axes.prop_cycle"].by_key()["color"]
 strip(ax, 0, tg_r, c3[0]); strip(ax, 1, dy_r, c3[1])
 for i, v in [(2, eb_r), (3, reb_r)]: ax.scatter([i], [v], s=30, color=c3[i], zorder=3); note(ax, i, v, fmt="{:.4f}")
 plotted += [("fig3", f"TGN seed {k}", v) for k, v in zip((1, 3, 4), tg_r)] + [("fig3", f"DyRep seed {k}", v) for k, v in zip((1, 3, 4), dy_r)]
 plotted += [("fig3", "EdgeBank (window)", eb_r), ("fig3", "R-EdgeBank", reb_r)]
-ax.set_xticks(range(4)); ax.set_xticklabels(["TGN", "DyRep", "EdgeBank (window)", "R-EdgeBank"], rotation=15)
+ax.set_xticks(range(4)); ax.set_xticklabels(["TGN", "DyRep", "EdgeBank\n(window)", "R-EdgeBank"], rotation=0)
 ax.set_ylabel("Test MRR (tgbl-review)"); ax.set_ylim(0, 0.45)
 ax.legend(handles=[Line2D([], [], marker="o", ls="", color="grey", label="seeds 1, 3, 4 (5-epoch cap)"),
-                   Line2D([], [], marker="_", ls="", color="k", markersize=9, label="mean \u00b1 SD")], loc="center right")
+                   Line2D([], [], marker="_", ls="", color="k", markersize=9, label="mean \u00b1 SD")], loc="lower center", bbox_to_anchor=(0.45, 1.01), frameon=False)
 savefig(fig, "fig3_per_seed_review")
 
 # ------------------------------------------------------------------ Fig. 4
