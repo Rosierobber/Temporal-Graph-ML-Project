@@ -31,3 +31,8 @@ Epoch: 03, Loss: 1.1439, Training elapsed Time (s):  1242.4134
 	Validation: Elapsed time (s):  2012.4595
 INFO: save a checkpoint...
 INFO: save the model to /kaggle/working/Temporal-Graph-ML-Project/scripts/saved_models//TGN_tgbl-review_3_0.pth
+Epoch: 04, Loss: 1.1435, Training elapsed Time (s):  1265.9927
+	Validation mrr:  0.3310
+	Validation: Elapsed time (s):  2027.3028
+INFO: save a checkpoint...
+INFO: save the model to /kaggle/working/Temporal-Graph-ML-Project/scripts/saved_models//TGN_tgbl-review_3_0.pth
