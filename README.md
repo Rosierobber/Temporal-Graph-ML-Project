@@ -66,7 +66,9 @@ Change `cu128` to match your CUDA version.
 | `results/` | Saved scores |
 | `logs/` | Training logs |
 | `figures/` | Figures 2 to 6 |
-| `notebooks/` | Kaggle notebooks |
+| [`mltermproject2-ipynb (1).ipynb`](notebooks/mltermproject2-ipynb%20%281%29.ipynb) | Main notebook: experiments, tests and update-timing runs |
+| [`mltermtgn3seed-ipynb.ipynb`](notebooks/mltermtgn3seed-ipynb.ipynb) | Rerun of TGN seed 3 on tgbl-review |
+| `notebooks/` | All Kaggle notebooks, with older versions in `archive/` |
 | `notes/` | Generated tables and notes on the runs |
 
 ## Limitations
