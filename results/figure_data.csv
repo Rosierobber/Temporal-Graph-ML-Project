@@ -2,15 +2,12 @@ figure,series,value
 fig2,DyRep seed 1,0.0509
 fig2,DyRep seed 2,0.045
 fig2,DyRep seed 3,0.0237
-fig2,"TGN, Table 6 runs seed 1",0.3469
-fig2,"TGN, Table 6 runs seed 2",0.3236
-fig2,"TGN, Table 6 runs seed 3",0.3279
+fig2,"TGN, main runs seed 1",0.3469
+fig2,"TGN, main runs seed 2",0.3236
+fig2,"TGN, main runs seed 3",0.3279
 fig2,"TGN, per-query reruns seed 1",0.350134
 fig2,"TGN, per-query reruns seed 2",0.328993
 fig2,"TGN, per-query reruns seed 3",0.310013
-fig2,GraphMixer non-failed seed 1,0.1892
-fig2,GraphMixer non-failed seed 2,0.1598
-fig2,GraphMixer non-failed seed 3,0.1242
 fig2,EdgeBank (window),0.571024
 fig2,Local Recency,0.724752
 fig3,TGN seed 1,0.3905

@@ -14,7 +14,6 @@ from matplotlib.lines import Line2D
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 STRICT = os.environ.get("FIG_STRICT", "1") == "1"       # stop if a plotted value disagrees with the paper's tables
-INCLUDE_GRAPHMIXER = os.environ.get("FIG_GRAPHMIXER", "1") == "1"   # set to 0 if GraphMixer moves to the appendix
 os.makedirs(f"{REPO}/figures", exist_ok=True)
 plt.rcParams.update({"font.family": "serif", "font.serif": ["Times New Roman", "Liberation Serif", "DejaVu Serif"],
                      "font.size": 9, "axes.labelsize": 9, "legend.fontsize": 8, "xtick.labelsize": 8.5, "ytick.labelsize": 8.5})
@@ -44,34 +43,29 @@ def note(ax, x, v, dy=6, fmt="{:.3f}"):
 # ------------------------------------------------------------------ Fig. 2
 tf = {r["config"]: r for r in rd("results/test_final_wiki.csv")}
 tfv = {k: float(r["test_mrr"]) for k, r in tf.items()}
-gm = rd("results/graphmixer_wiki.csv")
 dy = [float(r["test_mrr"]) for r in rd("results/dyrep_wiki.csv")]
 tg = [float(r["test_mrr"]) for r in rd("results/tgn_wiki.csv")]
 tg_re = [float(np.load(f"{REPO}/results/perquery/tgn_wiki_test_seed{s}.npy").mean()) for s in (1, 2, 3)]   # reruns used for the paired tests
-gm_ok = [float(r["test_mrr"]) for r in gm if r["failed"] == "False"]; gm_bad = [float(r["test_mrr"]) for r in gm if r["failed"] == "True"]
 print("Fig. 2 values")
-check("DyRep mean", mean_sd(dy)[0], 0.0399); check("TGN mean (Table 6 runs)", mean_sd(tg)[0], 0.3328)
+check("DyRep mean", mean_sd(dy)[0], 0.0399); check("TGN mean (main runs)", mean_sd(tg)[0], 0.3328)
 check("TGN rerun mean", mean_sd(tg_re)[0], 0.3297); check("EdgeBank (window)", tfv["tw_default_rho0.15"], 0.5710)
 check("Local Recency", tfv["full_R-EdgeBank"], 0.7248)
-if INCLUDE_GRAPHMIXER: check("GraphMixer mean (non-failed)", mean_sd(gm_ok)[0], 0.1577)
-names = ["DyRep", "TGN"] + (["GraphMixer"] if INCLUDE_GRAPHMIXER else []) + ["EdgeBank (window)", "Local Recency"]
-col = dict(zip(["DyRep", "TGN", "GraphMixer", "EdgeBank (window)", "Local Recency"], plt.rcParams["axes.prop_cycle"].by_key()["color"]))
+names = ["DyRep", "TGN", "EdgeBank (window)", "Local Recency"]
+cycle = plt.rcParams["axes.prop_cycle"].by_key()["color"]
+col = dict(zip(names, [cycle[k] for k in (0, 1, 3, 4)]))      # same colour per method in Fig. 2 and 3
 fig, ax = plt.subplots(figsize=(3.5, 3.6))
 for i, n in enumerate(names):
     if n == "DyRep": strip(ax, i, dy, col[n])
     elif n == "TGN":
         strip(ax, i, tg, col[n], dx=-0.17); strip(ax, i, tg_re, col[n], marker="D", filled=False, dx=0.17)
-    elif n == "GraphMixer":
-        strip(ax, i, gm_ok, col[n]); ax.scatter([i] * len(gm_bad), gm_bad, s=40, facecolors="none", edgecolors="r", zorder=3)
     else:
         v = tfv["tw_default_rho0.15" if n == "EdgeBank (window)" else "full_R-EdgeBank"]; ax.scatter([i], [v], s=30, color=col[n], zorder=3); note(ax, i, v)
-for n, vals in [("DyRep", dy), ("TGN, Table 6 runs", tg), ("TGN, per-query reruns", tg_re), ("GraphMixer non-failed", gm_ok)]:
+for n, vals in [("DyRep", dy), ("TGN, main runs", tg), ("TGN, per-query reruns", tg_re)]:
     plotted += [("fig2", f"{n} seed {k + 1}", v) for k, v in enumerate(vals)]
 plotted += [("fig2", "EdgeBank (window)", tfv["tw_default_rho0.15"]), ("fig2", "Local Recency", tfv["full_R-EdgeBank"])]
 ax.set_xticks(range(len(names))); ax.set_xticklabels(names, rotation=30, ha="right", rotation_mode="anchor"); ax.set_ylabel("Test MRR (tgbl-wiki)"); ax.set_ylim(-0.03, 0.8); ax.set_xlim(-0.5, len(names) - 0.5)
-h = [Line2D([], [], marker="o", ls="", color="grey", label="learned models, runs of Table 6"),
+h = [Line2D([], [], marker="o", ls="", color="grey", label="learned models, main runs"),
      Line2D([], [], marker="D", ls="", mfc="none", color="grey", label="TGN reruns with per-query logging")]
-if INCLUDE_GRAPHMIXER and gm_bad: h.append(Line2D([], [], marker="o", ls="", mfc="none", color="r", label="failed GraphMixer run"))
 h.append(Line2D([], [], marker="_", ls="", color="k", markersize=9, label="mean \u00b1 SD of the same-marker runs"))
 ax.legend(handles=h, loc="lower center", bbox_to_anchor=(0.42, 1.01), frameon=False); savefig(fig, "fig2_per_seed_wiki")
 
@@ -84,8 +78,8 @@ print("Fig. 3 values")
 check("TGN mean", mean_sd(tg_r)[0], 0.3844); check("DyRep mean", mean_sd(dy_r)[0], 0.1733)
 check("EdgeBank (window)", eb_r, 0.0253); check("Local Recency", reb_r, 0.0284)
 fig, ax = plt.subplots(figsize=(3.5, 3.0)); c3 = plt.rcParams["axes.prop_cycle"].by_key()["color"]
-strip(ax, 0, tg_r, c3[0]); strip(ax, 1, dy_r, c3[1])
-for i, v in [(2, eb_r), (3, reb_r)]: ax.scatter([i], [v], s=30, color=c3[i], zorder=3); note(ax, i, v, fmt="{:.4f}")
+strip(ax, 0, tg_r, col["TGN"]); strip(ax, 1, dy_r, col["DyRep"])
+for i, v in [(2, eb_r), (3, reb_r)]: ax.scatter([i], [v], s=30, color=col["EdgeBank (window)" if i == 2 else "Local Recency"], zorder=3); note(ax, i, v, fmt="{:.4f}")
 plotted += [("fig3", f"TGN seed {k}", v) for k, v in zip((1, 3, 4), tg_r)] + [("fig3", f"DyRep seed {k}", v) for k, v in zip((1, 3, 4), dy_r)]
 plotted += [("fig3", "EdgeBank (window)", eb_r), ("fig3", "Local Recency", reb_r)]
 ax.set_xticks(range(4)); ax.set_xticklabels(["TGN", "DyRep", "EdgeBank\n(window)", "Local\nRecency"], rotation=0)
