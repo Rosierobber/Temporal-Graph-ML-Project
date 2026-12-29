@@ -2,7 +2,7 @@
 Fig. 2  per-seed test MRR, tgbl-wiki          -> figures/fig2_per_seed_wiki.png
 Fig. 3  per-seed test MRR, tgbl-review        -> figures/fig3_per_seed_review.png
 Fig. 4  recurring vs novel queries (wiki, review) -> figures/fig4_recurring_novel.png
-Fig. 5  ablation of R-EdgeBank, tgbl-wiki     -> figures/fig5_ablation_wiki.png
+Fig. 5  ablation of Local Recency, tgbl-wiki     -> figures/fig5_ablation_wiki.png
 Fig. 6  validation MRR vs window ratio        -> figures/fig6_sensitivity_wiki.png
 (Fig. 1, the workflow diagram, is drawn by hand.)  Every plotted number is read from a file; nothing is typed in."""
 import os, csv, sys
@@ -50,12 +50,12 @@ tg = [float(r["test_mrr"]) for r in rd("results/tgn_wiki.csv")]
 tg_re = [float(np.load(f"{REPO}/results/perquery/tgn_wiki_test_seed{s}.npy").mean()) for s in (1, 2, 3)]   # reruns used for the paired tests
 gm_ok = [float(r["test_mrr"]) for r in gm if r["failed"] == "False"]; gm_bad = [float(r["test_mrr"]) for r in gm if r["failed"] == "True"]
 print("Fig. 2 values")
-check("DyRep mean", mean_sd(dy)[0], 0.0399); check("TGN mean (Table VI runs)", mean_sd(tg)[0], 0.3328)
+check("DyRep mean", mean_sd(dy)[0], 0.0399); check("TGN mean (Table 6 runs)", mean_sd(tg)[0], 0.3328)
 check("TGN rerun mean", mean_sd(tg_re)[0], 0.3297); check("EdgeBank (window)", tfv["tw_default_rho0.15"], 0.5710)
-check("R-EdgeBank", tfv["full_R-EdgeBank"], 0.7248)
+check("Local Recency", tfv["full_R-EdgeBank"], 0.7248)
 if INCLUDE_GRAPHMIXER: check("GraphMixer mean (non-failed)", mean_sd(gm_ok)[0], 0.1577)
-names = ["DyRep", "TGN"] + (["GraphMixer"] if INCLUDE_GRAPHMIXER else []) + ["EdgeBank (window)", "R-EdgeBank"]
-col = dict(zip(["DyRep", "TGN", "GraphMixer", "EdgeBank (window)", "R-EdgeBank"], plt.rcParams["axes.prop_cycle"].by_key()["color"]))
+names = ["DyRep", "TGN"] + (["GraphMixer"] if INCLUDE_GRAPHMIXER else []) + ["EdgeBank (window)", "Local Recency"]
+col = dict(zip(["DyRep", "TGN", "GraphMixer", "EdgeBank (window)", "Local Recency"], plt.rcParams["axes.prop_cycle"].by_key()["color"]))
 fig, ax = plt.subplots(figsize=(3.5, 3.6))
 for i, n in enumerate(names):
     if n == "DyRep": strip(ax, i, dy, col[n])
@@ -65,11 +65,11 @@ for i, n in enumerate(names):
         strip(ax, i, gm_ok, col[n]); ax.scatter([i] * len(gm_bad), gm_bad, s=40, facecolors="none", edgecolors="r", zorder=3)
     else:
         v = tfv["tw_default_rho0.15" if n == "EdgeBank (window)" else "full_R-EdgeBank"]; ax.scatter([i], [v], s=30, color=col[n], zorder=3); note(ax, i, v)
-for n, vals in [("DyRep", dy), ("TGN, Table VI runs", tg), ("TGN, per-query reruns", tg_re), ("GraphMixer non-failed", gm_ok)]:
+for n, vals in [("DyRep", dy), ("TGN, Table 6 runs", tg), ("TGN, per-query reruns", tg_re), ("GraphMixer non-failed", gm_ok)]:
     plotted += [("fig2", f"{n} seed {k + 1}", v) for k, v in enumerate(vals)]
-plotted += [("fig2", "EdgeBank (window)", tfv["tw_default_rho0.15"]), ("fig2", "R-EdgeBank", tfv["full_R-EdgeBank"])]
-ax.set_xticks(range(len(names))); ax.set_xticklabels(names, rotation=30, ha="right", rotation_mode="anchor"); ax.set_ylabel("Test MRR (tgbl-wiki)"); ax.set_ylim(-0.03, 0.8)
-h = [Line2D([], [], marker="o", ls="", color="grey", label="learned models, runs of Table VI"),
+plotted += [("fig2", "EdgeBank (window)", tfv["tw_default_rho0.15"]), ("fig2", "Local Recency", tfv["full_R-EdgeBank"])]
+ax.set_xticks(range(len(names))); ax.set_xticklabels(names, rotation=30, ha="right", rotation_mode="anchor"); ax.set_ylabel("Test MRR (tgbl-wiki)"); ax.set_ylim(-0.03, 0.8); ax.set_xlim(-0.5, len(names) - 0.5)
+h = [Line2D([], [], marker="o", ls="", color="grey", label="learned models, runs of Table 6"),
      Line2D([], [], marker="D", ls="", mfc="none", color="grey", label="TGN reruns with per-query logging")]
 if INCLUDE_GRAPHMIXER and gm_bad: h.append(Line2D([], [], marker="o", ls="", mfc="none", color="r", label="failed GraphMixer run"))
 h.append(Line2D([], [], marker="_", ls="", color="k", markersize=9, label="mean \u00b1 SD of the same-marker runs"))
@@ -81,15 +81,15 @@ tg_r = [float(r["test_mrr"]) for r in rv if r["model"] == "TGN"]; dy_r = [float(
 eb_r = float(np.load(f"{REPO}/results/perquery_test_review_tw_default_rho0.15.npz")["rr"].mean())      # EdgeBank (window, rho 0.15)
 reb_r = float({r["config"]: r for r in rd("results/test_final_review.csv")}["full_R-EdgeBank"]["test_mrr"])
 print("Fig. 3 values")
-check("TGN mean", mean_sd(tg_r)[0], 0.3779); check("DyRep mean", mean_sd(dy_r)[0], 0.1733)
-check("EdgeBank (window)", eb_r, 0.0253); check("R-EdgeBank", reb_r, 0.0284)
+check("TGN mean", mean_sd(tg_r)[0], 0.3844); check("DyRep mean", mean_sd(dy_r)[0], 0.1733)
+check("EdgeBank (window)", eb_r, 0.0253); check("Local Recency", reb_r, 0.0284)
 fig, ax = plt.subplots(figsize=(3.5, 3.0)); c3 = plt.rcParams["axes.prop_cycle"].by_key()["color"]
 strip(ax, 0, tg_r, c3[0]); strip(ax, 1, dy_r, c3[1])
 for i, v in [(2, eb_r), (3, reb_r)]: ax.scatter([i], [v], s=30, color=c3[i], zorder=3); note(ax, i, v, fmt="{:.4f}")
 plotted += [("fig3", f"TGN seed {k}", v) for k, v in zip((1, 3, 4), tg_r)] + [("fig3", f"DyRep seed {k}", v) for k, v in zip((1, 3, 4), dy_r)]
-plotted += [("fig3", "EdgeBank (window)", eb_r), ("fig3", "R-EdgeBank", reb_r)]
-ax.set_xticks(range(4)); ax.set_xticklabels(["TGN", "DyRep", "EdgeBank\n(window)", "R-EdgeBank"], rotation=0)
-ax.set_ylabel("Test MRR (tgbl-review)"); ax.set_ylim(0, 0.45)
+plotted += [("fig3", "EdgeBank (window)", eb_r), ("fig3", "Local Recency", reb_r)]
+ax.set_xticks(range(4)); ax.set_xticklabels(["TGN", "DyRep", "EdgeBank\n(window)", "Local\nRecency"], rotation=0)
+ax.set_ylabel("Test MRR (tgbl-review)"); ax.set_ylim(0, 0.45); ax.set_xlim(-0.5, 3.5)
 ax.legend(handles=[Line2D([], [], marker="o", ls="", color="grey", label="seeds 1, 3, 4 (5-epoch cap)"),
                    Line2D([], [], marker="_", ls="", color="k", markersize=9, label="mean \u00b1 SD")], loc="lower center", bbox_to_anchor=(0.45, 1.01), frameon=False)
 savefig(fig, "fig3_per_seed_review")
@@ -100,9 +100,9 @@ def slice_table(path):
     for r in rd(path): t.setdefault(r["model"], {})[r["slice"]] = (float(r["mrr"]), int(r["n_queries"]))
     return t
 panels = [("tgbl-wiki", slice_table("results/rq2_slices_wiki.csv"),
-           [("EdgeBank\n(window)", ["tw_default_rho0.15"]), ("R-EdgeBank", ["full_R-EdgeBank"]), ("TGN\n(mean of 3 seeds)", ["TGN_seed1", "TGN_seed2", "TGN_seed3"])]),
+           [("EdgeBank\n(window)", ["tw_default_rho0.15"]), ("Local\nRecency", ["full_R-EdgeBank"]), ("TGN\n(mean of 3 seeds)", ["TGN_seed1", "TGN_seed2", "TGN_seed3"])]),
           ("tgbl-review", slice_table("results/rq2_slices_review.csv"),
-           [("EdgeBank\n(window)", ["EdgeBank_tw"]), ("R-EdgeBank", ["R-EdgeBank"]), ("TGN\n(seed 1)", ["TGN_seed1"])])]
+           [("EdgeBank\n(window)", ["EdgeBank_tw"]), ("Local\nRecency", ["R-EdgeBank"]), ("TGN\n(mean of 3 seeds)", ["TGN_seed1", "TGN_seed3", "TGN_seed4"])])]
 print("Fig. 4 values")
 fig, axes = plt.subplots(1, 2, figsize=(7.2, 3.5), sharey=True); w = 0.38
 for ax, (ds, tab, groups) in zip(axes, panels):
@@ -114,21 +114,25 @@ for ax, (ds, tab, groups) in zip(axes, panels):
         sp = [(x, m, sd) for x, (m, sd) in zip(xs, stats) if sd > 0]          # error bars only where there is a seed spread
         if sp: ax.errorbar([a for a, _, _ in sp], [b for _, b, _ in sp], yerr=[c for _, _, c in sp], fmt="none", ecolor="k", capsize=3, lw=1)
         for x, (m, s) in zip(xs, stats): ax.annotate(f"{m:.3f}", (x, m + s), xytext=(0, 3), textcoords="offset points", ha="center", fontsize=7.5)
-        plotted += [("fig4", f"{ds} {g[0].splitlines()[0]} {kind}", st[0]) for g, st in zip(groups, stats)]
+        plotted += [("fig4", f"{ds} {g[0].splitlines()[0].replace("Local", "Local Recency")} {kind}", st[0]) for g, st in zip(groups, stats)]
     ax.set_xticks(range(len(groups))); ax.set_xticklabels([g[0] for g in groups])
     ax.set_title(f"{ds}: recurring queries are {n_rec / (n_rec + n_nov):.1%} of the test set", fontsize=8.5)
 axes[0].set_ylabel("Test MRR"); axes[0].set_ylim(0, 1.1); axes[0].legend(loc="upper right")
-wt = panels[0][1]; check("wiki R-EdgeBank recurring", wt["full_R-EdgeBank"]["recurring"][0], 0.8643)
+wt = panels[0][1]; check("wiki Local Recency recurring", wt["full_R-EdgeBank"]["recurring"][0], 0.8643)
 check("wiki TGN recurring mean", mean_sd([wt[f"TGN_seed{s}"]["recurring"][0] for s in (1, 2, 3)])[0], 0.3888)
 check("wiki TGN novel mean", mean_sd([wt[f"TGN_seed{s}"]["novel"][0] for s in (1, 2, 3)])[0], 0.0235, 6e-4)
-rt = panels[1][1]; check("review R-EdgeBank recurring", rt["R-EdgeBank"]["recurring"][0], 0.9725); check("review TGN novel", rt["TGN_seed1"]["novel"][0], 0.3884)
+rt = panels[1][1]; check("review Local Recency recurring", rt["R-EdgeBank"]["recurring"][0], 0.9725); check("review TGN recurring mean", mean_sd([rt[f"TGN_seed{s}"]["recurring"][0] for s in (1, 3, 4)])[0], 0.5810)
+check("review TGN novel mean", mean_sd([rt[f"TGN_seed{s}"]["novel"][0] for s in (1, 3, 4)])[0], 0.3823)
 savefig(fig, "fig4_recurring_novel")
 
 # ------------------------------------------------------------------ Fig. 5
+# recency inside EdgeBank's own window (0.15), from the update-frequency test, batch of 200
+uf = {r["update"]: r for r in rd("results/update_frequency/tgbl-wiki.csv")}
+tf["recency_0.15"] = {"rho": "0.15"}; tfv["recency_0.15"] = float(uf["batch200"]["recency0.15"])
 ab = [(f"EdgeBank\n(window, \u03c1={float(tf['tw_default_rho0.15']['rho']):.2f})", "tw_default_rho0.15"),
-      (f"recency inside\nwindow (\u03c1={float(tf['recency_only']['rho']):.2f})", "recency_only"),
-      ("R-EdgeBank\n(no window)", "full_R-EdgeBank")]
-print("Fig. 5 values"); check("recency inside window", tfv["recency_only"], 0.7069)
+      (f"recency inside\nwindow (\u03c1={float(tf['recency_0.15']['rho']):.2f})", "recency_0.15"),
+      ("Local Recency\n(no window)", "full_R-EdgeBank")]
+print("Fig. 5 values"); check("recency inside window", tfv["recency_0.15"], 0.6733)
 fig, ax = plt.subplots(figsize=(4.8, 3.5)); vals = [tfv[k] for _, k in ab]
 ax.bar(range(3), vals, color=c3[0])
 for i, v in enumerate(vals): note(ax, i, v, dy=3)
@@ -144,7 +148,7 @@ print("Fig. 6 values"); check("val, no window", nowin, 0.7555); check("val, wind
 fig, ax = plt.subplots(figsize=(5, 3.5))
 ax.plot(rhos, [best("tw", a) for a in rhos], marker="o", label="EdgeBank (window)")
 ax.plot(rhos, [best("recency", a) for a in rhos], marker="s", label="recency inside window")
-ax.axhline(nowin, ls="--", color="k", label=f"R-EdgeBank (no window): {nowin:.4f}")
+ax.axhline(nowin, ls="--", color="k", label=f"Local Recency (no window): {nowin:.4f}")
 plotted += [("fig6", f"EdgeBank (window) rho={a}", best("tw", a)) for a in rhos] + [("fig6", f"recency rho={a}", best("recency", a)) for a in rhos] + [("fig6", "no window", nowin)]
 ax.set_xlabel("window ratio \u03c1"); ax.set_ylabel("Validation MRR (tgbl-wiki)"); ax.legend(loc="center right")
 savefig(fig, "fig6_sensitivity_wiki")

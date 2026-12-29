@@ -26,8 +26,8 @@ for m, (pv, pvs, pt, pts) in PUB.items():
     out.append(f"| {m} | {pubv} | {pubt} | {fmt(mv, sv)} | {fmt(mt, stt)} | {n} | {gap} |")
 rb = {r["config"]: r for r in rd("results/test_final_review.csv")}
 if "full_R-EdgeBank" in rb:
-    out.append(f"| R-EdgeBank (mine) | | | | {float(rb['full_R-EdgeBank']['test_mrr']):.4f} | 1 | deterministic |")
+    out.append(f"| Local Recency (Cornell et al., 2025) | | | | {float(rb['full_R-EdgeBank']['test_mrr']):.4f} | 1 | deterministic |")
 out += ["", "TGN and DyRep: 5-epoch cap (published setup does not state epochs), seeds 1, 3, 4, Tesla T4.",
-        "GraphMixer was not run on review (compute budget). R-EdgeBank: rho tuned on the first 100k validation edges."]
+        "GraphMixer was not run on review (compute budget). Local Recency has no parameters to tune."]
 text = "\n".join(out); print(text)
 open(os.path.join(REPO, "notes", "review_comparison_table.md"), "w").write(text + "\n")
