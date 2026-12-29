@@ -1,4 +1,8 @@
 comparison,n_queries,mrr_diff,ci95_low,ci95_high,wilcoxon_p
-R-EdgeBank - EdgeBank(tw),728919,0.0031,0.003,0.0032,<1e-300
-R-EdgeBank - TGN seed 1,728919,-0.3621,-0.3629,-0.3612,<1e-300
-EdgeBank(tw) - TGN seed 1,728919,-0.3652,-0.366,-0.3643,<1e-300
+Local Recency - EdgeBank(tw),728919,0.0031,0.0030,0.0032,<1e-300
+Local Recency - TGN seed 1,728919,-0.3621,-0.3629,-0.3612,<1e-300
+EdgeBank(tw) - TGN seed 1,728919,-0.3652,-0.3660,-0.3643,<1e-300
+Local Recency - TGN seed 3,728919,-0.3614,-0.3623,-0.3605,<1e-300
+EdgeBank(tw) - TGN seed 3,728919,-0.3645,-0.3654,-0.3636,<1e-300
+Local Recency - TGN seed 4,728919,-0.3444,-0.3453,-0.3436,<1e-300
+EdgeBank(tw) - TGN seed 4,728919,-0.3475,-0.3484,-0.3467,<1e-300
