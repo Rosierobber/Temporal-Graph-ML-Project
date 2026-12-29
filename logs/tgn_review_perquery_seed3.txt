@@ -41,3 +41,10 @@ Epoch: 05, Loss: 1.1433, Training elapsed Time (s):  1184.6471
 	Validation: Elapsed time (s):  1970.0187
 Train & Validation: Elapsed Time (s):  16117.2202
 INFO: load the model of epoch 4 from /kaggle/working/Temporal-Graph-ML-Project/scripts/saved_models//TGN_tgbl-review_3_0.pth
+INFO: Test: Evaluation Setting: >>> ONE-VS-MANY <<< 
+	Test: mrr:  0.3898
+	Test: Elapsed Time (s):  1984.7431
+INFO: >>>>> Run: 0, elapsed time:  18112.6605 <<<<<
+-------------------------------------------------------------------------------
+Overall Elapsed Time (s):  18180.3185
+==============================================================
